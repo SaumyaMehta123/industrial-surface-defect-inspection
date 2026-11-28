@@ -11,6 +11,7 @@ Every prediction shown comes from a forward pass of the trained model.
 """
 from pathlib import Path
 
+import os
 import gradio as gr
 import torch
 from PIL import Image, UnidentifiedImageError
@@ -209,4 +210,7 @@ with gr.Blocks(title="Industrial Surface Defect Inspection") as demo:
     clear_btn.click(clear_all, None, [image_in, result_html, probs_out])
 
 if __name__ == "__main__":
-    demo.launch(css=CSS, theme=gr.themes.Soft())
+    demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 10000))
+)
